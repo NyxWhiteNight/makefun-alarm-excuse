@@ -1,26 +1,41 @@
-"""An alarm clock pleads not guilty in one line."""
+"""A tiny script with one job: deliver the alarm clock's side of the story.
+
+The humor is the reversal: the clock kept its promise at seven, the human
+renegotiated with a slap, and somehow the clock still took the blame for
+trusting the new terms. Everything below exists just to ship that line
+unchanged and prove it fits the gate before writing it out.
+"""
 
 import os
+from pathlib import Path
 
-ENTRY = 'I did my job at 7:00. You slapped me, called it "five more minutes," then blamed me for believing you.'
+# The excuse is split where the snooze slap lands, purely for readability;
+# joining the halves restores the exact sentence that gets judged.
+OPENING = 'I did my job at 7:00. You slapped me, called it "five more minutes," '
+CLOSING = "then blamed me for believing you."
+ENTRY = OPENING + CLOSING
 
 
-def validate_entry(text):
-    if not text or not text.strip():
-        raise ValueError("entry must not be blank")
+def check_excuse(text):
+    """Refuse anything that would break the one-line contest gate."""
+    if text != text.strip():
+        raise ValueError("the excuse cannot hide behind stray whitespace")
     if "\n" in text or "\r" in text:
-        raise ValueError("entry must be a single line")
+        raise ValueError("one line only: the alarm does not get a second paragraph")
     if not 1 <= len(text) <= 200:
-        raise ValueError("entry must be between 1 and 200 characters")
+        raise ValueError(f"excuse is {len(text)} characters; the gate allows 1 to 200")
+
+
+def output_file():
+    """Where the finished line belongs, honoring the runner's override."""
+    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder / "entry.txt"
 
 
 def main():
-    validate_entry(ENTRY)
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    output_path = os.path.join(output_dir, "entry.txt")
-    with open(output_path, "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    check_excuse(ENTRY)
+    output_file().write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
