@@ -1,8 +1,4 @@
-"""Entry for the make.fun bounty 'The Funniest One-Line Excuse Your Alarm Clock Gave for Not Waking You'.
-
-Writes a single deadpan one-liner to entry.txt in the output directory
-given by MAKEFUN_OUTPUT_DIR, defaulting to /output.
-"""
+"""An alarm clock pleads not guilty in one line."""
 
 import os
 

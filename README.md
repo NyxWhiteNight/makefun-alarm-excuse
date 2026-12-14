@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-alarm-e6972496/NyxWhiteNight/makefun-alarm-excuse/rank.svg)](https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-alarm-e6972496/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ishowspeed-the-funniest-one-line-excuse-your-alarm-e6972496)
 [![reward](https://make.fun/badge/u-ishowspeed-the-funniest-one-line-excuse-your-alarm-e6972496/NyxWhiteNight/makefun-alarm-excuse/reward.svg)](https://make.fun/bounty/u-ishowspeed-the-funniest-one-line-excuse-your-alarm-e6972496?utm_source=github&utm_medium=readme&utm_campaign=u-ishowspeed-the-funniest-one-line-excuse-your-alarm-e6972496)
 
-An alarm clock pleads not guilty: it rang, got slapped, and got blamed anyway.
+An alarm clock pleads not guilty: it rang, got slapped, and got blamed anyway. The entry is a single line, written to entry.txt.
 
 ## Run it
 
